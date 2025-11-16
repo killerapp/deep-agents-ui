@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+   <head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Deep Agents UI Components Test</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              border: "hsl(var(--border))",
+              input: "hsl(var(--input))",
+              ring: "hsl(var(--ring))",
+              background: "hsl(var(--background))",
+              foreground: "hsl(var(--foreground))",
+              primary: {
+                DEFAULT: "hsl(var(--primary))",
+                foreground: "hsl(var(--primary-foreground))",
+              },
+              secondary: {
+                DEFAULT: "hsl(var(--secondary))",
+                foreground: "hsl(var(--secondary-foreground))",
+              },
+              destructive: {
+                DEFAULT: "hsl(var(--destructive))",
+                foreground: "hsl(var(--destructive-foreground))",
+              },
+              muted: {
+                DEFAULT: "hsl(var(--muted))",
+                foreground: "hsl(var(--muted-foreground))",
+              },
+              accent: {
+                DEFAULT: "hsl(var(--accent))",
+                foreground: "hsl(var(--accent-foreground))",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --border: 220 13% 91%;
+        --input: 220 13% 91%;
+        --ring: 180 35% 17%;
+        --background: 0 0% 98%;
+        --foreground: 220 13% 13%;
+        --primary: 180 35% 17%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 13% 91%;
+        --secondary-foreground: 220 13% 13%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --muted: 220 13% 95%;
+        --muted-foreground: 220 9% 46%;
+        --accent: 220 13% 95%;
+        --accent-foreground: 220 13% 13%;
+      }
+    </style>
+     </head
+  >
+  <body class="bg-background p-8 text-foreground">
+
+    <div class="mx-auto max-w-6xl">
+
+      <h1 class="mb-8 text-3xl font-bold">Deep Agents UI Components Test</h1>
+       <!-- TodoList Component -->
+      <section class="mb-12">
+
+        <h2 class="mb-4 text-2xl font-semibold">TodoList Component</h2>
+
+        <div
+          id="todo-list"
+          class="rounded-lg border p-4"
+        ></div>
+
+      </section>
+       <!-- FileBrowser Component -->
+      <section class="mb-12">
+
+        <h2 class="mb-4 text-2xl font-semibold">FileBrowser Component</h2>
+
+        <div
+          id="file-browser"
+          class="rounded-lg border p-4"
+        ></div>
+
+      </section>
+       <!-- TaskProgress Component -->
+      <section class="mb-12">
+
+        <h2 class="mb-4 text-2xl font-semibold">TaskProgress Component</h2>
+
+        <div
+          id="task-progress"
+          class="rounded-lg border p-4"
+        ></div>
+
+      </section>
+
+    </div>
+
+    <script type="module">
+      // Mock data
+      const sampleTodos = [
+        {
+          id: "1",
+          content: "Analyze user requirements",
+          status: "completed",
+          updatedAt: new Date("2024-01-01"),
+        },
+        {
+          id: "2",
+          content: "Design system architecture",
+          status: "completed",
+          updatedAt: new Date("2024-01-02"),
+        },
+        {
+          id: "3",
+          content: "Implement core functionality",
+          status: "in_progress",
+          updatedAt: new Date("2024-01-03"),
+        },
+        {
+          id: "4",
+          content: "Write unit tests",
+          status: "pending",
+          updatedAt: new Date("2024-01-04"),
+        },
+        {
+          id: "5",
+          content: "Deploy to production",
+          status: "pending",
+          updatedAt: new Date("2024-01-05"),
+        },
+      ];
+
+      const sampleFiles = {
+        "utils.ts": `export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}`,
+        "config.ts": `export interface StandaloneConfig {
+  deploymentUrl: string;
+  assistantId: string;
+}`,
+        "types.ts": `export interface TodoItem {
+  id: string;
+  content: string;
+  status: "pending" | "in_progress" | "completed";
+}`,
+      };
+
+      // Simple component renderer (simplified version)
+      function renderTodoList(todos, container) {
+        const groupedTodos = {
+          pending: todos.filter((t) => t.status === "pending"),
+          in_progress: todos.filter((t) => t.status === "in_progress"),
+          completed: todos.filter((t) => t.status === "completed"),
+        };
+
+        container.innerHTML = `
+                <div class="space-y-4">
+                    ${Object.entries(groupedTodos)
+                      .map(
+                        ([status, statusTodos]) => `
+                        <div>
+                            <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-2">
+                                ${status.replace("_", " ").toUpperCase()} (${statusTodos.length})
+                            </h3>
+                            <div class="space-y-1">
+                                ${statusTodos
+                                  .map(
+                                    (todo) => `
+                                    <div class="flex items-start gap-2 rounded-sm p-2 text-sm">
+                                        <div class="w-4 h-4 rounded-full ${
+                                          todo.status === "completed"
+                                            ? "bg-green-500"
+                                            : todo.status === "in_progress"
+                                              ? "bg-yellow-500"
+                                              : "bg-gray-400"
+                                        }"></div>
+                                        <span class="flex-1 break-words leading-relaxed">${todo.content}</span>
+                                    </div>
+                                `,
+                                  )
+                                  .join("")}
+                            </div>
+                        </div>
+                    `,
+                      )
+                      .join("")}
+                </div>
+            `;
+      }
+
+      function renderFileBrowser(files, container) {
+        if (Object.keys(files).length === 0) {
+          container.innerHTML =
+            '<p class="text-xs text-gray-500">No files created yet</p>';
+          return;
+        }
+
+        container.innerHTML = `
+                <div class="grid grid-cols-3 gap-2">
+                    ${Object.keys(files)
+                      .map(
+                        (filePath) => `
+                        <button class="cursor-pointer space-y-1 truncate rounded-md border border-gray-200 px-2 py-3 shadow-sm hover:bg-gray-50">
+                            <div class="mx-auto w-6 h-6 bg-gray-400 rounded mb-1"></div>
+                            <span class="mx-auto block w-full truncate break-words text-center text-sm leading-relaxed">
+                                ${filePath}
+                            </span>
+                        </button>
+                    `,
+                      )
+                      .join("")}
+                </div>
+            `;
+      }
+
+      function renderTaskProgress(todos, container) {
+        const completed = todos.filter((t) => t.status === "completed").length;
+        const inProgress = todos.filter(
+          (t) => t.status === "in_progress",
+        ).length;
+        const total = todos.length;
+
+        if (total === 0) return;
+
+        if (completed === total) {
+          container.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+                        <span class="text-sm">All tasks completed</span>
+                    </div>
+                `;
+          return;
+        }
+
+        const activeTask = todos.find((t) => t.status === "in_progress");
+        container.innerHTML = `
+                <div class="flex items-center gap-2">
+                    ${inProgress > 0 ? '<div class="w-4 h-4 bg-yellow-500 rounded-full"></div>' : '<div class="w-4 h-4 bg-gray-400 rounded-full"></div>'}
+                    <span class="text-sm">Task ${completed + inProgress} of ${total}</span>
+                    ${activeTask ? `<span class="text-sm text-gray-600 truncate ml-2">${activeTask.content}</span>` : ""}
+                </div>
+            `;
+      }
+
+      // Render components
+      renderTodoList(sampleTodos, document.getElementById("todo-list"));
+      renderFileBrowser(sampleFiles, document.getElementById("file-browser"));
+      renderTaskProgress(sampleTodos, document.getElementById("task-progress"));
+    </script>
+
+  </body>
+
+</html>
