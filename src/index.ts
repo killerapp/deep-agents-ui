@@ -9,6 +9,11 @@ export { SubAgentIndicator } from "./components/SubAgentIndicator";
 export { TasksFilesSidebar } from "./components/TasksFilesSidebar";
 export { ToolCallBox } from "./components/ToolCallBox";
 
+// Standalone components
+export { TodoList } from "./components/TodoList";
+export { FileBrowser } from "./components/FileBrowser";
+export { TaskProgress } from "./components/TaskProgress";
+
 // Providers
 export { ClientProvider } from "./providers/ClientProvider";
 export { ChatProvider } from "./providers/ChatProvider";
