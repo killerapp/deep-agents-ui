@@ -1,49 +1,207 @@
 # Deep Agents UI
 
-Deep Agents are generic AI agents that are capable of handling tasks of varying complexity. This is a UI intended to be used alongside the [`deep-agents`](https://github.com/hwchase17/deepagents?ref=blog.langchain.com) package from LangChain.
+React components for building chat interfaces powered by LangGraph. These components are extracted from the Deep Agents UI application and can be embedded into other React applications.
 
-If the term "Deep Agents" is new to you, check out these videos!
-[What are Deep Agents?](https://www.youtube.com/watch?v=433SmtTc0TA)
-[Implementing Deep Agents](https://www.youtube.com/watch?v=TTMYJAw5tiA&t=701s)
-
-### Getting Started
-
-Install all dependencies and run your app.
+## Installation
 
 ```bash
+npm install deep-agents-ui
+# or
+yarn add deep-agents-ui
+```
+
+## Requirements
+
+- React 18+ or 19+
+- Tailwind CSS 3.4+
+- LangGraph SDK (optional, for full functionality)
+
+## Quick Start
+
+```jsx
+import { ChatInterface, ClientProvider, ChatProvider } from "deep-agents-ui";
+import "deep-agents-ui/styles";
+
+function App() {
+  return (
+    <ClientProvider
+      deploymentUrl="https://your-langgraph-deployment.com"
+      apiKey="your-api-key"
+    >
+      <ChatProvider activeAssistant={assistant}>
+        <ChatInterface
+          assistant={assistant}
+          controls={<div>Custom controls</div>}
+          skeleton={<div>Loading...</div>}
+        />
+      </ChatProvider>
+    </ClientProvider>
+  );
+}
+```
+
+## Styling
+
+### Option 1: Import CSS
+
+```javascript
+import "deep-agents-ui/styles";
+```
+
+### Option 2: Use Tailwind Preset
+
+```javascript
+// tailwind.config.js
+module.exports = {
+  presets: [require("deep-agents-ui/tailwind-preset")],
+  content: [
+    "./src/**/*.{js,ts,jsx,tsx}",
+    "./node_modules/deep-agents-ui/**/*.{js,ts,jsx,tsx}",
+  ],
+};
+```
+
+## Components
+
+### ChatInterface
+
+The main chat component that handles message display, input, and tool calls.
+
+```jsx
+<ChatInterface
+  assistant={assistant}
+  debugMode={false}
+  view="chat" // or "workflow"
+  onViewChange={(view) => console.log(view)}
+  controls={<CustomControls />}
+  banner={<CustomBanner />}
+  skeleton={<LoadingSkeleton />}
+/>
+```
+
+### ThreadList
+
+Displays a list of conversation threads.
+
+```jsx
+<ThreadList
+  onThreadSelect={(threadId) => console.log(threadId)}
+  onClose={() => console.log("closed")}
+/>
+```
+
+### ConfigDialog
+
+Configuration dialog for setting up LangGraph deployments.
+
+```jsx
+<ConfigDialog
+  open={isOpen}
+  onOpenChange={setIsOpen}
+  onSave={(config) => console.log(config)}
+/>
+```
+
+## Providers
+
+### ClientProvider
+
+Provides LangGraph SDK client context.
+
+```jsx
+<ClientProvider
+  deploymentUrl={url}
+  apiKey={key}
+>
+  {/* Your components */}
+</ClientProvider>
+```
+
+### ChatProvider
+
+Provides chat state management.
+
+```jsx
+<ChatProvider
+  activeAssistant={assistant}
+  onHistoryRevalidate={callback}
+>
+  {/* Your components */}
+</ChatProvider>
+```
+
+## Hooks
+
+### useChat
+
+Custom hook for chat functionality.
+
+```jsx
+const chat = useChat({ activeAssistant, onHistoryRevalidate });
+```
+
+### useThreads
+
+Custom hook for thread management.
+
+```jsx
+const threads = useThreads();
+```
+
+## Types
+
+All TypeScript types are exported:
+
+```typescript
+import type {
+  TodoItem,
+  ToolCall,
+  Thread,
+  Assistant,
+  Message,
+} from "deep-agents-ui";
+```
+
+## Advanced Usage
+
+### Custom Controls
+
+```jsx
+<ChatInterface
+  assistant={assistant}
+  controls={
+    <div className="flex gap-2">
+      <Button onClick={handleClear}>Clear</Button>
+      <Button onClick={handleExport}>Export</Button>
+    </div>
+  }
+/>
+```
+
+### Custom Styling
+
+Override Tailwind classes or use CSS custom properties:
+
+```css
+:root {
+  --color-primary: #your-color;
+  --color-background: #your-bg;
+}
+```
+
+## Development
+
+```bash
+# Install dependencies
 yarn install
+
+# Build component library
+yarn build:all
+
+# Run original app
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to configure and test out your deep agent!
+## License
 
-### Connecting to a Deep Agent
-
-When you open the app for the first time, you will be prompted to configure your deployment settings. All settings are saved in your browser's local storage.
-
-**Required Fields:**
-
-- **Deployment URL**: The URL for the LangGraph deployment you are connecting to
-- **Assistant ID**: The ID of the assistant or agent you want to use
-
-**Optional Field:**
-
-- **LangSmith API Key**: Your LangSmith API key (format: `lsv2_pt_...`). This may be required for accessing deployed LangGraph applications. You can also provide this via the `NEXT_PUBLIC_LANGSMITH_API_KEY` environment variable.
-
-You can edit these settings at any time by clicking on the Settings button in the header.
-
-### Optional: Environment Variables
-
-You can optionally set environment variables instead of using the settings dialog:
-
-```env
-NEXT_PUBLIC_LANGSMITH_API_KEY="lsv2_xxxx"
-```
-
-**Note:** Settings configured in the UI take precedence over environment variables.
-
-### Usage
-
-You can run your Deep Agents in Debug Mode, which will execute the agent step by step. This will allow you to re-run the specific steps of the agent. This is intended to be used alongside the optimizer.
-
-You can also turn off Debug Mode to run the full agent end-to-end.
+MIT
